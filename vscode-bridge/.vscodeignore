@@ -1,0 +1,4 @@
+.vscode/**
+*.vsix
+package.log
+task-proof.txt

@@ -1,0 +1,16 @@
+# Segredos e estado local: NUNCA versionar
+config.json
+secrets.json
+data/
+
+# Copias de seguranca e resultados gerados em tempo de execucao
+backups/
+.runtime/
+
+# Artefatos de build e dependencias
+node_modules/
+*.vsix
+
+# Configuracoes de editor locais
+.vscode/
+.vs/

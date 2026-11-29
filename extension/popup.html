@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 14px;
+      font: 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+      background: #ffffff;
+      color: #18181b;
+    }
+    h1 { font-size: 14px; margin: 0 0 12px; }
+    h2 { font-size: 12px; margin: 0 0 8px; }
+    label { display: block; font-weight: 600; font-size: 11.5px; margin: 10px 0 4px; opacity: .75; }
+    input[type=text], input[type=password], input[type=number], select, textarea {
+      width: 100%; box-sizing: border-box; padding: 6px 8px;
+      border: 1px solid #d4d4d8; border-radius: 6px; font: inherit;
+      background: #fff; color: inherit;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .row input, .row select { flex: 1; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    button {
+      padding: 6px 11px; border: 1px solid #d4d4d8; border-radius: 6px;
+      background: #fafafa; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #f0f0f0; }
+    button.primary { background: #18181b; color: #fff; border-color: #18181b; }
+    button.danger { color: #991b1b; }
+    .check { display: flex; align-items: center; gap: 7px; margin: 10px 0; font-weight: 600; font-size: 12px; }
+    .check input { margin: 0; }
+    #status, #aiStatus { margin-top: 10px; padding: 7px 9px; border-radius: 6px; font-size: 12px; display: none; }
+    #status.ok, #aiStatus.ok { display: block; background: #dcfce7; color: #14532d; }
+    #status.err, #aiStatus.err { display: block; background: #fee2e2; color: #7f1d1d; }
+    #aiStatus.info { display: block; background: #e0f2fe; color: #0c4a6e; }
+    ul { list-style: none; margin: 6px 0 0; padding: 0; }
+    li {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 7px; background: #f4f4f5; border-radius: 5px; margin-bottom: 4px;
+      font-size: 11.5px; word-break: break-all;
+    }
+    li button { padding: 1px 7px; font-size: 11px; font-weight: 700; }
+    hr { border: 0; border-top: 1px solid #e4e4e7; margin: 14px 0; }
+    .hint { font-size: 11px; opacity: .65; margin-top: 4px; }
+    .card { padding: 10px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fafafa; }
+    .pill { display:inline-block; font-size:10px; padding:2px 5px; border-radius:999px; background:#e4e4e7; margin-left:4px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1c1c1f; color: #f4f4f5; }
+      input[type=text], input[type=password], input[type=number], select, textarea {
+        background: #27272a; border-color: #3f3f46; color: inherit;
+      }
+      button { background: #27272a; border-color: #3f3f46; color: inherit; }
+      button:hover { background: #333338; }
+      button.primary { background: #f4f4f5; color: #18181b; border-color: #f4f4f5; }
+      li, .card { background: #27272a; border-color: #3f3f46; }
+      hr { border-color: #3f3f46; }
+      .pill { background:#3f3f46; }
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Bridge <span class="pill">2.4</span></h1>
+
+  <label for="serverUrl">Servidor local</label>
+  <input type="text" id="serverUrl" placeholder="http://127.0.0.1:4577" />
+
+  <label for="token">Token (aparece no terminal do servidor)</label>
+  <input type="password" id="token" placeholder="cole aqui" />
+
+  <div class="check">
+    <input type="checkbox" id="autoRun" />
+    <label for="autoRun" style="margin:0">Executar leituras automaticamente</label>
+  </div>
+  <div class="hint">Escrita e remocao continuam exigindo acao explicita.</div>
+
+  <label for="accessMode">Nivel de acesso</label>
+  <select id="accessMode">
+    <option value="scoped">Pastas liberadas</option>
+    <option value="read_all">Ver tudo (somente leitura global)</option>
+    <option value="full_access">Acesso total (leitura + escrita global)</option>
+  </select>
+  <div class="hint" id="accessHint">A IA so acessa as pastas liberadas abaixo.</div>
+
+  <div class="row" style="margin-top:12px">
+    <button class="primary" id="save">Salvar</button>
+    <button id="test">Testar conexao</button>
+  </div>
+
+  <div id="status"></div>
+
+  <hr />
+
+  <div class="card">
+    <h2>Orquestrador de IAs</h2>
+    <div class="hint">Use duas abas abertas: uma analisa/revisa e a outra implementa.</div>
+
+    <label for="reviewerTab">Reviewer / Diagnostico</label>
+    <select id="reviewerTab">
+      <option value="">Nenhuma aba detectada</option>
+    </select>
+
+    <label for="builderTab">Builder / Producao</label>
+    <select id="builderTab">
+      <option value="">Nenhuma aba detectada</option>
+    </select>
+
+    <div class="grid2">
+      <div>
+        <label for="maxRounds">Max. rodadas</label>
+        <input type="number" id="maxRounds" min="1" max="12" value="4" />
+      </div>
+      <div>
+        <label for="handoffDelay">Espera (ms)</label>
+        <input type="number" id="handoffDelay" min="200" max="10000" step="100" value="800" />
+      </div>
+    </div>
+
+    <div class="check">
+      <input type="checkbox" id="aiAutoSend" checked />
+      <label for="aiAutoSend" style="margin:0">Enviar handoffs automaticamente</label>
+    </div>
+
+    <div class="check">
+      <input type="checkbox" id="aiAutoWrite" />
+      <label for="aiAutoWrite" style="margin:0">Permitir escrita automatica do Builder durante o ciclo</label>
+    </div>
+    <div class="hint">Fora do ciclo multi-IA, comandos de escrita continuam exigindo clique manual.</div>
+
+    <div class="row">
+      <button id="refreshAiTabs">Atualizar abas</button>
+      <button id="saveAiRoles">Salvar papeis</button>
+    </div>
+
+    <button class="primary" id="improvePrompt" style="width:100%; margin-top:8px">Melhorar prompt da aba ativa</button>
+    <button class="danger" id="stopAiLoop" style="width:100%; margin-top:6px">Parar ciclo</button>
+    <div class="hint">O Reviewer recebe o pedido/contexto, cria um prompt melhor e envia ao Builder. O ciclo para no limite configurado ou quando voce mandar parar.</div>
+    <div id="aiStatus"></div>
+  </div>
+
+  <hr />
+
+  <label for="newRoot">Liberar mais uma pasta</label>
+  <div class="row">
+    <input type="text" id="newRoot" placeholder="C:\\Users\\voce\\Documents\\projeto" />
+    <button id="addRoot">+</button>
+  </div>
+
+  <label>Pastas liberadas</label>
+  <ul id="roots"></ul>
+
+  <hr />
+
+  <button id="copyPrompt" style="width:100%">Copiar instrucoes do AI Bridge</button>
+  <div class="hint">Use na conversa que vai produzir codigo para ensinar o protocolo fs.</div>
+
+  <button id="forceScan" style="width:100%; margin-top:8px">Procurar comandos na aba agora</button>
+  <div class="hint">Use se uma IA escreveu um comando mas nada aconteceu.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

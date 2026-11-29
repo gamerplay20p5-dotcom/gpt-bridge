@@ -1,0 +1,112 @@
+{
+  "name": "gpt-bridge-vscode",
+  "displayName": "GPT Bridge",
+  "description": "Ponte autenticada entre o GPT Bridge e o workspace do VS Code: leitura via language server, edicao em lote e rename.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": ">=1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:gptBridge.chatView",
+    "onCommand:gptBridge.openChat",
+    "onCommand:gptBridge.configureToken",
+    "onCommand:gptBridge.configureProvider"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gptBridge.container",
+          "title": "GPT Bridge",
+          "icon": "bridge.svg"
+        }
+      ]
+    },
+    "views": {
+      "gptBridge.container": [
+        {
+          "type": "webview",
+          "id": "gptBridge.chatView",
+          "name": "Chat",
+          "icon": "bridge.svg"
+        }
+      ]
+    },
+    "chatParticipants": [
+      {
+        "id": "gptBridge.chatParticipant",
+        "name": "gptbridge",
+        "description": "GPT Bridge conectado ao ChatGPT do navegador e ao workspace do VS Code.",
+        "isSticky": true
+      }
+    ],
+    "configuration": {
+      "title": "GPT Bridge",
+      "properties": {
+        "gptBridge.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:4577",
+          "description": "URL do servidor local GPT Bridge."
+        },
+        "gptBridge.token": {
+          "type": "string",
+          "default": "",
+          "description": "Token exibido pelo servidor local.",
+          "scope": "machine-overridable"
+        },
+        "gptBridge.pollIntervalMs": {
+          "type": "number",
+          "default": 500,
+          "minimum": 200,
+          "maximum": 10000,
+          "description": "Intervalo de consulta da fila local."
+        },
+        "gptBridge.chatProvider": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "openai",
+            "chatgpt",
+            "gemini",
+            "deepseek"
+          ],
+          "default": "auto",
+          "description": "Provedor/aba do navegador usado pelo participante @gptbridge."
+        },
+        "gptBridge.commandAccess": {
+          "type": "string",
+          "enum": [
+            "safe",
+            "full"
+          ],
+          "default": "safe",
+          "description": "Permissao para comandos do VS Code. safe usa apenas a lista segura; full permite executar comandos de extensoes instaladas por ID."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "gptBridge.testConnection",
+        "title": "GPT Bridge: Testar conexao"
+      },
+      {
+        "command": "gptBridge.openChat",
+        "title": "GPT Bridge: Abrir chat"
+      },
+      {
+        "command": "gptBridge.configureToken",
+        "title": "GPT Bridge: Configurar token"
+      },
+      {
+        "command": "gptBridge.configureProvider",
+        "title": "GPT Bridge: Escolher provedor do navegador"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "port": 4577,
+  "roots": [],
+  "allowWrite": true,
+  "accessMode": "scoped",
+  "maxReadBytes": 400000,
+  "backups": true,
+  "maxBackupsPerFile": 20,
+  "spoolRetentionDays": 3,
+  "allowedOrigins": [
+    "https://chatgpt.com",
+    "https://chat.openai.com"
+  ],
+  "ai": {
+    "enabled": false,
+    "baseUrl": "https://api.openai.com/v1",
+    "defaultModel": "",
+    "models": [],
+    "maxToolSteps": 12,
+    "timeoutMs": 120000,
+    "maxHistoryMessages": 40,
+    "dailyTokenLimit": 1000000,
+    "dailyBudgetUsd": 5,
+    "monthlyBudgetUsd": 50,
+    "pricing": {}
+  }
+}
